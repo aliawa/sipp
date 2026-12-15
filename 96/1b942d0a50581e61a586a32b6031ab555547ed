@@ -1,0 +1,18 @@
+scripts/set_uac_register
+  h_3aa9e79ff7b436 5,27,44-47,50-51
+scripts/set_uas_register
+  h_3aa9e79ff7b436 12,27,50
+scripts/ua.sh
+  h_3aa9e79ff7b436 2-4,8-9,12,87,98-99,104,109,115,133,218-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "961b942d0a50581e61a586a32b6031ab555547ed",
+  "prompts": {},
+  "humans": {
+    "h_3aa9e79ff7b436": {
+      "author": "Ali Awais <aawais@paloaltonetworks.com>"
+    }
+  }
+}
