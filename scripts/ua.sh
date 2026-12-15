@@ -1,12 +1,15 @@
 #!/bin/bash
+DIR=$(cd $(dirname $0)/.. && pwd -P)
+data_file=$(mktemp)
+
 
 # Constants
 SIPP_DIR="/home/aawais/workspace/sipp"
-SCRIPTS_DIR="$SIPP_DIR/scripts"
-SCENARIO_DIR="$SIPP_DIR/scenario"
+SCRIPTS_DIR="$DIR/scripts"
+SCENARIO_DIR="$DIR/scenario"
 # SIPP=$SIPP_DIR/sipp_ssl
 SIPP=sipp
-TMP_DIR=/home/aawais/tmp
+#TMP_DIR=/home/aawais/tmp
 
 
 # Fixed Configuration
@@ -81,7 +84,7 @@ start_uas() {
 }
 
 start_uac() {
-    CMD="$SIPP -i $LADDR -p $LPORT -d 2000 -m 1 -r 17 -inf $TMP_DIR/data_call.csv \
+    CMD="$SIPP -i $LADDR -p $LPORT -d 2000 -m 1 -r 17 -inf $data_file \
         -t $TRANSPORT \
         -sf $SCENARIO_DIR/$UACSF \
         $RTPECHO \
@@ -92,24 +95,24 @@ start_uac() {
 
 
 set_call() {
-    echo "SEQUENTIAL" > $TMP_DIR/data_call.csv
-    echo "$USERNAME;$RUSER" >> $TMP_DIR/data_call.csv
+    echo "SEQUENTIAL" > $data_file
+    echo "$USERNAME;$RUSER" >> $data_file
 }
 
 
 set_register_uac() {
-    $SCRIPTS_DIR/set_uac_register -d $TMP_DIR $USERNAME $PASSWORD 
+    $SCRIPTS_DIR/set_uac_register -d $data_file $USERNAME $PASSWORD
 }
 
 set_register_uas() {
     [ $1 == "1" ] && MOPT="-m 1"
-    $SCRIPTS_DIR/set_uas_register -d $TMP_DIR $PASSWORD 
+    $SCRIPTS_DIR/set_uas_register -d $data_file $PASSWORD
 }
 
 
 
 register_uac() {
-    CMD="$SIPP -i $LADDR  -p $LPORT -m 1 -inf $TMP_DIR/data_reg.csv $SIPSRVR \
+    CMD="$SIPP -i $LADDR  -p $LPORT -m 1 -inf $data_file $SIPSRVR \
         -sf $SCENARIO_DIR/uac_register.sf \
         -t $TRANSPORT $SIPP_OPT"
 
@@ -127,7 +130,7 @@ register_uac() {
 
 
 register_uas() {
-    CMD="$SIPP -i $LADDR  -p $LPORT $MOPT -inf $TMP_DIR/data_registrar.csv \
+    CMD="$SIPP -i $LADDR  -p $LPORT $MOPT -inf $data_file \
         -sf $SCENARIO_DIR/uas_register.sf \
         -t $TRANSPORT $SIPP_OPT" 
 
@@ -212,5 +215,8 @@ case "$MODE" in
         ;;
 esac
 
+if [ -f $data_file ]; then
+    rm -f $data_file
+fi
 
 

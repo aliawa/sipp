@@ -2,7 +2,7 @@
 
 function usage() {
     echo 
-    echo "Creates $DIR/data_reg.csv file for uac_register.sf"
+    echo "Creates $DT_FILE file for uac_register.sf"
     echo " Usage:"
     echo "   $(basename $0) <username> <password> [expires] [auth_user]"
     echo    
@@ -24,7 +24,7 @@ if [[ "$1" =~ -[^d] ]]; then
     usage
     exit 1
 elif [ "$1" == "-d" ]; then
-    DIR=$2
+    DT_FILE=$2
     shift 2
 fi
 
@@ -41,14 +41,14 @@ AUTH_USER=${4:-$USERNAME}
 
 
 
-echo "SEQUENTIAL"    > $DIR/data_reg.csv
-echo -n "$USERNAME;" >> $DIR/data_reg.csv
-echo -n "[authentication username=$AUTH_USER password=$PASSWORD];" >> $DIR/data_reg.csv
-echo  "$EXPIRES" >> $DIR/data_reg.csv
+echo "SEQUENTIAL"    > $DT_FILE
+echo -n "$USERNAME;" >> $DT_FILE
+echo -n "[authentication username=$AUTH_USER password=$PASSWORD];" >> $DT_FILE
+echo  "$EXPIRES" >> $DT_FILE
 
 echo
-echo -e "\033[1m$DIR/data_reg.csv\033[0m"
-cat $DIR/data_reg.csv
+echo -e "\033[1m$DT_FILE\033[0m"
+cat $DT_FILE
 echo
 
 

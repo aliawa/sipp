@@ -9,7 +9,7 @@ function usage() {
     echo " Options:"
     echo "   -h  Display this help"
     echo "   -a  append entry, don't overwrite existing entries"
-    echo "   -d  target file directory"
+    echo "   -d  target file name"
     echo 
     echo " Parameters:"
     echo "   Expires  Defaults to 3600"
@@ -24,7 +24,7 @@ while getopts had:? option
 do
     case "$option" in
         a) APPEND=1;;
-        d) DIR=$OPTARG;;
+        d) OUTFILE=$OPTARG;;
         h) usage; exit;;
         *) echo "Invalid option" 
            usage
@@ -47,7 +47,7 @@ EXPIRES_HDR=${2:-3600}
 EXPIRES_FIELD=${3:-$EXPIRES_HDR}
 NONCE=$(openssl passwd NONCE | tr '/' '%')
 
-OUT_FILE=${DIR-.}/data_registrar.csv
+#OUT_FILE=${DIR-.}/data_registrar.csv
 
 
 #
